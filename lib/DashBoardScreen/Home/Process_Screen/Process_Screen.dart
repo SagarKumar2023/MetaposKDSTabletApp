@@ -1,0 +1,30 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:metaposkds/DashBoardScreen/Home/Process_Screen/processTableUi.dart';
+import 'package:metaposkds/constant/color_Utils.dart';
+
+class ProcessScreen extends StatefulWidget {
+  const ProcessScreen({super.key});
+
+  @override
+  State<ProcessScreen> createState() => _ProcessScreenState();
+}
+
+class _ProcessScreenState extends State<ProcessScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return MasonryGridView.builder(
+        controller: ScrollController(keepScrollOffset: false),
+        gridDelegate: SliverSimpleGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 3,
+        ),
+        mainAxisSpacing: 10,
+        crossAxisSpacing: 10,
+        scrollDirection: Axis.vertical,
+        itemCount: 20,
+        itemBuilder: (BuildContext context, int index) {
+          return ProcessTableUi();
+        }
+    );
+  }
+}
